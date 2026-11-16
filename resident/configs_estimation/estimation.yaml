@@ -25,6 +25,7 @@ bundles:
   - school_escorting
   - joint_tour_frequency_composition
   - external_joint_tour_identification
+  - external_joint_tour_destination
   - joint_tour_participation
   - joint_tour_destination
   - joint_tour_scheduling
@@ -93,6 +94,7 @@ estimation_table_types:
   school_escorting: interaction_simulate
   joint_tour_frequency_composition: interaction_simulate
   external_joint_tour_identification: simple_simulate
+  external_joint_tour_destination: interaction_sample_simulate
   joint_tour_participation: simple_simulate
   joint_tour_destination: interaction_sample_simulate
   joint_tour_scheduling: interaction_sample_simulate
