@@ -42,7 +42,7 @@ util_PNR_TRANSIT_Unavailable,PNR_TRANSIT - Unavailable,"@(df.is_valid_pnr == Fal
 util_PNR_TRANSIT_In_vehicle_time,PNR_TRANSIT - In-vehicle time,@df.transit_time_pnr * df.time_factor,,,,,,,coef_ivt,,,,,,,,
 util_PNR_TRANSIT_iwait_time,PNR_TRANSIT - First iwait time,@df.iwait_pnr * df.time_factor,,,,,,,coef_wait,,,,,,,,
 util_PNR_TRANSIT_transfer_wait_time,PNR_TRANSIT - transfer wait time,@df.xfer_wait_pnr * df.time_factor,,,,,,,coef_xwait,,,,,,,,
-util_PNR_TRANSIT_number_of_transfers,PNR_TRANSIT - number of transfers,"@(-23+23*np.exp(0.414*np.clip(df.xfer_walk_pnr, a_min=None,a_max=4))) * df.time_factor",,,,,,,coef_xferdrive,,,,,,,,
+util_PNR_TRANSIT_number_of_transfers,PNR_TRANSIT - number of transfers,"@(-23+23*np.exp(0.414*np.clip(df.transfers_pnr, a_min=None,a_max=4))) * df.time_factor",,,,,,,coef_xferdrive,,,,,,,,
 util_PNR_TRANSIT_PNR_time,PNR_TRANSIT - PNR time,@(df.auto_time_pnr_out + df.auto_time_pnr_inb) * df.time_factor,,,,,,,coef_acctime,,,,,,,,
 util_PNR_TRANSIT_PNR_cost,PNR_TRANSIT - PNR cost,@df.sov_auto_op_cost * (df.auto_dist_pnr_out + df.auto_dist_pnr_inb) * df.cost_sensitivity_factor_sov,,,,,,,coef_cost,,,,,,,,
 util_PNR_TRANSIT_Walk_time_at_attraction_end,PNR_TRANSIT - Walk time (at attraction end),@(df.pnr_transit_walk_time_out + df.pnr_transit_walk_time_inb) * df.time_factor,,,,,,,coef_acctime,,,,,,,,

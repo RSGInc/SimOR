@@ -52,10 +52,11 @@ num_processes: 10
 want_dest_choice_sample_tables: False
 
 # number of households to simulate
-trace_hh_id: 123446633
+# trace_hh_id: 123446633
 households_sample_size: 0
 
-resume_after: trip_scheduling
+resume_after: 
+
 
 models:
   ### mp_init_proto_pop (single process)
