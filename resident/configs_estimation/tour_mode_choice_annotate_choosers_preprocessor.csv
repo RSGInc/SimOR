@@ -161,7 +161,7 @@ bike availability,bikeAvailable,(od_bike_logsum > -500) & (do_bike_logsum > -500
 #,,
 "Cost factor for shared 2 tours, 1/(2^0.8)",costFactorS2,0.57
 "Cost factor for shared 3+ tours, 1/(3.5^0.8)",costFactorS3,0.37
-,sov_available,"(age>=minimumAgeDA) * np.where(is_joint,0,1) "
+,sov_available,"(df.can_drive==1) * np.where(is_joint,0,1) "
 ,sr2_available,"np.where(is_joint==0,1,np.where(num_participants>=3,0,1))"
 ,walkAvailable,"np.where(walk_time_skims_out < max_walk_time, 1,0) * np.where(walk_time_skims_inb < max_walk_time, 1,0) * np.where(walk_time_skims_inb > 0, 1,0) * np.where(walk_time_skims_out > 0, 1,0)"
 ,SCHBUS_available,(tour_type =='school') & (personType == PTYPE_SCHOOL)
@@ -183,7 +183,6 @@ Determining Tour Destination,destination,df.destination if 'destination' in df.c
 # transit mode availabilities,,
 ,walk_transit_available,(odt_skims['WTW_TIV']>0) & (dot_skims['WTW_TIV']>0) & (odt_skims['WTW_TIV']<999) & (dot_skims['WTW_TIV']<999) & (origin_closest_walk_time > 0 ) & (dest_closest_walk_time > 0) & (origin_closest_walk_time < 999 ) & (dest_closest_walk_time < 999)
 ,knr_transit_available,(odt_skims['KTW_TIV']>0) & (dot_skims['WTK_TIV']>0) & (odt_skims['KTW_TIV']<999) & (dot_skims['WTK_TIV']<999) if KNR_available else 0
-,bike_transit_available,(odt_skims['WTW_TIV']>0) & (dot_skims['WTW_TIV']>0) & (odt_skims['WTW_TIV']<999) & (dot_skims['WTW_TIV']<999)
 #determine walk times for each transit mode,,
 ,WLK_BUS_IVT_OUT,(odt_skims['WTW_BUS'] )
 ,WLK_BUS_IVT_INB,(dot_skims['WTW_BUS'] )
@@ -208,6 +207,9 @@ Determining Tour Destination,destination,df.destination if 'destination' in df.c
 ,wtk_odt_xfr,dot_skims['WTK_XFR'] if KNR_available else 0
 ,knr_stop_constant,(odt_skims['KTW_RST'] + dot_skims['WTK_RST']) if KNR_available else 0
 ,knr_veh_constant,(odt_skims['KTW_VTC'] + dot_skims['WTK_VTC']) if KNR_available else 0
+bike transit total time,bike_transit_total_time,"knr_drive_dist * 60/10 + knr_transit_walk_time_out + knr_transit_walk_time_inb + knr_other_walk_time + knr_total_fwt + knr_total_tiv + knr_total_xwt"
+bike transit tour time remaining,bike_transit_time_remaining,"tourDuration*60 - bike_transit_total_time"
+,bike_transit_available,(odt_skims['WTW_TIV']>0) & (dot_skims['WTW_TIV']>0) & (odt_skims['WTW_TIV']<999) & (dot_skims['WTW_TIV']<999) & (bike_transit_time_remaining > 0)
 # PNR with lot choice known -- needs to preface expressions on available lot since -1 index on skims returns error,,
 park and ride zone id,_CALC_PNR,'pnr_zone_id' in df.columns
 has valid pnr lot choice,is_valid_pnr,((df.pnr_zone_id > 0) & (ldt_skims['WTW_TIV']>0) & (dlt_skims['WTW_TIV']>0) & (ldt_skims['WTW_TIV']<999) & (dlt_skims['WTW_TIV']<999)) if _CALC_PNR else False
@@ -236,13 +238,13 @@ E-scooter access time inbound,escooter_access_inb,"reindex(land_use.ESCOOACCTIME
 E-scooter time outbound,escooter_time_out,bike_time_out * bikeSpeed / escooterSpeed
 E-scooter time inbound,escooter_time_inb,bike_time_inb * bikeSpeed / escooterSpeed
 E-scooter available,escooter_available,(escooter_time_inb>0) & (escooter_time_out>0) & (escooter_time_inb<999) & (escooter_time_out<999)
-E-scooter max distance availability,escooterMaxDistance,"(od_skims[('SOV_M_DIST', 'MD')] > escooterMaxDist)"
+E-scooter max distance availability,escooterMaxDistance,"(od_bike_dist > escooterMaxDist)"
 E-bike access time outbound,ebike_access_out,"reindex(land_use.EBIKEACCTIME,origin).fillna(-1)"
 E-bike access time inbound,ebike_access_inb,"reindex(land_use.EBIKEACCTIME,destination).fillna(-1)"
 E-bike time outbound,ebike_time_out,bike_time_out * bikeSpeed / ebikeSpeed
 E-bike time inbound,ebike_time_inb,bike_time_inb * bikeSpeed / ebikeSpeed
 E-bike available,ebike_available,(ebike_time_inb>0) & (ebike_time_out>0) & (ebike_time_inb<999) & (ebike_time_out<999)
-E-bike max distance availability,ebikeMaxDistance,"(od_skims[('SOV_M_DIST', 'MD')] > ebikeMaxDist)"
+E-bike max distance availability,ebikeMaxDistance,"(od_bike_dist > ebikeMaxDist)"
 # transit subsidi pass discount,,
 transit pas subsidy,transit_pass_subsidy,"df.get('transit_pass_subsidy', False)"
 transit pass ownership,transit_pass_ownership,"df.get('transit_pass_ownership', False)"

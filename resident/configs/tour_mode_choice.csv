@@ -26,6 +26,7 @@ util_WALK_time_coefficient,Walk - time coefficient,@(df.walk_time_skims_inb + df
 #,Bike,,,,,,,,,,,,,,,,
 util_BIKE_Mode_unavailable,Bike - Mode unavailable,bikeAvailable == 0,,,,,-999,,,,,,,,,,
 util_BIKE_Bike_logsum,Bike - logsum,od_bike_logsum + do_bike_logsum,,,,,coef_bikeLogsum,,,,,,,,,,
+util_BIKE_distance,Bike - distance,od_bike_dist + do_bike_dist,,,,,coef_bikeDist,,,,,,,,,,
 #,Walk_TRN,,,,,,,,,,,,,,,,
 util_WALK_TRANSIT_Unavailable,WalkTransit_Available,walk_transit_available == 0,,,,,,-999,,,,,,,,,
 util_WALK_TRANSIT_In_vehicle_time,WALK_TRANSIT - In-vehicle time,@(odt_skims['WTW_TIV'] + dot_skims['WTW_TIV']) * df.time_factor,,,,,,coef_ivt,,,,,,,,,
@@ -76,6 +77,7 @@ util_BIKE_TRANSIT_Walk_other_time,BIKE_TRANSIT - Walk other time,@(df.knr_other_
 util_BIKE_TRANSIT_stop_type_constant,BIKE_TRANSIT - Stop type constant,@(df.knr_stop_constant)* df.time_factor,,,,,,,,,coef_ivt,,,,,,
 util_BIKE_TRANSIT_vehicle_type_constant,BIKE_TRANSIT - Vehicle type constant,@(df.knr_veh_constant)* df.time_factor,,,,,,,,,coef_ivt,,,,,,
 util_BIKE_TRANSIT_Fare_and_operating_cost,BIKE_TRANSIT - Fare ,"@df.transitSubsidyPassDiscount*df.get('TRANSIT_FF', 1)*(odt_skims['fare'] + dot_skims['fare'])*df.num_participants*df.cost_sensitivity_factor_sov",,,,,,,,,coef_cost,,,,,,
+util_bike_transit_time_remaining,Bike Transit - Time Remaining,"@max(0,df.bike_transit_time_remaining) * df.time_factor",,,,,,,,,coef_bike_transit_remaining_tour_time,,,,,,
 #,Taxi,,,,,,,,,,,,,,,,
 util_Taxi_In_vehicle_time,Taxi - In-vehicle time,@(df.s2_time_skims_inb + df.s2_time_skims_out) * df.time_factor,,,,,,,,,,coef_ivt,,,,,
 util_Taxi_Wait_time,Taxi - Wait time,@df.totalWaitTaxi * df.time_factor,,,,,,,,,,coef_wait,,,,,
@@ -101,6 +103,8 @@ util_ebike_ivt,Ebike utility for in-vehicle time,@(df.ebike_time_inb + df.ebike_
 util_ebike_access,Ebike utility for access/egress time,"@(np.where(df.ebike_owner, 0, ebikeRentTime + df.ebike_access_inb + df.ebike_access_out))*df.time_factor",,,,,,,,,,,,,,coef_acctime,
 util_ebike_cost_inb,Ebike utility for inbound cost,@((~df.ebike_owner)*(ebikeFixedCost + ebikeVarCost*df.ebike_time_inb)*df.cost_sensitivity_factor_sov),,,,,,,,,,,,,,coef_cost,
 util_ebike_cost_out,Ebike utility for outbound cost,@((~df.ebike_owner)*(ebikeFixedCost + ebikeVarCost*df.ebike_time_out)*df.cost_sensitivity_factor_sov),,,,,,,,,,,,,,coef_cost,
+util_ebike_Bike_logsum,Ebike - bike logsum,od_bike_logsum + do_bike_logsum,,,,,,,,,,,,,,coef_ebikeLogsum,
+util_ebike_dist,Ebike - distance,od_bike_dist + do_bike_dist,,,,,,,,,,,,,,coef_ebike_dist,
 #,escooter,,,,,,,,,,,,,,,,
 util_escooter_Unavailable,escooter - Unavailable,escooter_available==0,,,,,,,,,,,,,,,-999
 util_micromobility_long_trip,Shut off escooter if distance > threshold,escooterMaxDistance,,,,,,,,,,,,,,,-999
@@ -109,6 +113,8 @@ util_escooter_ivt,escooter utility for in-vehicle time,@(df.escooter_time_inb + 
 util_escooter_access,escooter utility for in-vehicle time,@(escooterRentTime + df.escooter_access_inb + df.escooter_access_out)*df.time_factor,,,,,,,,,,,,,,,coef_acctime
 util_escooter_cost_inb,escooter utility for inbound cost,@((escooterFixedCost + escooterVarCost*df.escooter_time_inb)*df.cost_sensitivity_factor_sov),,,,,,,,,,,,,,,coef_cost
 util_escooter_cost_out,escooter utility for outbound cost,@((escooterFixedCost + escooterVarCost*df.escooter_time_out)*df.cost_sensitivity_factor_sov),,,,,,,,,,,,,,,coef_cost
+util_escooter_bike_logsum,Escooter - bike logsum,od_bike_logsum + do_bike_logsum,,,,,,,,,,,,,,,coef_escooterLogsum
+util_escooter_dist,Escooter - distance,od_bike_dist + do_bike_dist,,,,,,,,,,,,,,,coef_escooter_dist
 #constants,,,,,,,,,,,,,,,,,
 util_ASC_zeroautohhindiv,abm2+ alt-specific constant,@(df.is_indiv & (df.auto_ownership == 0)),,coef_ASC_zeroautohhindivtou_SHARED2,coef_ASC_zeroautohhindivtou_SHARED3,coef_ASC_zeroautohhindivtou_WALK,coef_ASC_zeroautohhindivtou_BIKE,coef_ASC_zeroautohhindivtou_WALK_TRANSIT,coef_ASC_zeroautohhindivtou_PNR_TRANSIT,,coef_ASC_zeroautohhindivtou_BIKE_TRANSIT,coef_ASC_zeroautohhindivtou_TNC,coef_ASC_zeroautohhindivtou_TNC,coef_ASC_zeroautohhindivtou_TNC,coef_ASC_zeroautohhindivtou_SCH_BUS,coef_ASC_zeroautohhindivtou_MICROMOBILITY,coef_ASC_zeroautohhindivtou_MICROMOBILITY
 util_ASC_autodeficienthh,abm2+ alt-specific constant,@(df.is_indiv & (df.auto_ownership < df.num_adults) & (df.auto_ownership > 0)),,coef_ASC_autodeficienthhind_SHARED2,coef_ASC_autodeficienthhind_SHARED3,coef_ASC_autodeficienthhind_WALK,coef_ASC_autodeficienthhind_BIKE,coef_ASC_autodeficienthhind_WALK_TRANSIT,coef_ASC_autodeficienthhind_PNR_TRANSIT,coef_ASC_autodeficienthhind_KNR_TRANSIT,coef_ASC_autodeficienthhind_BIKE_TRANSIT,,,,coef_ASC_autodeficienthhind_SCH_BUS,coef_ASC_autodeficienthhind_MICROMOBILITY,coef_ASC_autodeficienthhind_MICROMOBILITY
@@ -134,3 +140,10 @@ util_age1624,Age 16-24 indicator,@(df.age >= 16) & (df.age <= 24),,coef_age1624_
 util_age4155,Age 41-55 indicator,@(df.age >= 41) & (df.age <= 55),,coef_age4155_sr2,coef_age4155_sr3p,coef_age4155_walk,coef_age4155_bike,coef_age4155_tran,coef_age4155_tran,coef_age4155_tran,coef_age4155_tran,,,,,coef_age4155_nmot,coef_age4155_nmot
 util_age5664,Age 56-64 indicator,@(df.age >= 56) & (df.age <= 64),,coef_age5664_sr2,coef_age5664_sr3p,coef_age5664_walk,coef_age5664_bike,coef_age5664_tran,coef_age5664_tran,coef_age5664_tran,coef_age5664_tran,,,,,coef_age5664_nmot,coef_age5664_nmot
 util_age65pl,Age 65+ indicator,@(df.age >= 65),,coef_age65pl_sr2,coef_age65pl_sr3p,coef_age65pl_walk,coef_age65pl_bike,coef_age65pl_tran,coef_age65pl_tran,coef_age65pl_tran,coef_age65pl_tran,,,,,coef_age65pl_nmot,coef_age65pl_nmot
+
+# bike comfort constants,,,,,,,,,,,,,,,,,
+util_InterestedButConcerned_disallow_bike,Base case - bike comfort InterestedButConcerned,@(df.bike_comfort == 'InterestedButConcerned'),,,,,-999,,,,-999,,,,,-999,-999
+#util_bike_comfort_InterestedButConcerned,Base case - bike comfort InterestedButConcerned,@(df.bike_comfort == 'InterestedButConcerned'),,,,,coef_bike_comfort_InterestedButConcerned,,,,coef_bike_comfort_InterestedButConcerned,,,,,coef_bike_comfort_InterestedButConcerned,coef_bike_comfort_InterestedButConcerned
+util_bike_comfort_EnthusedAndConfident,Alternative - bike comfort EnthusedAndConfident,@(df.bike_comfort == 'EnthusedAndConfident'),,,,,coef_bike_comfort_EnthusedAndConfident,,,,coef_bike_comfort_EnthusedAndConfident,,,,,coef_bike_comfort_EnthusedAndConfident,coef_bike_comfort_EnthusedAndConfident
+util_bike_comfort_NoWayNoHow,Alternative - bike comfort NoWayNoHow,@(df.bike_comfort == 'NoWayNoHow'),,,,,coef_bike_comfort_NoWayNoHow,,,,coef_bike_comfort_NoWayNoHow,,,,,coef_bike_comfort_NoWayNoHow,coef_bike_comfort_NoWayNoHow
+util_bike_comfort_StrongAndFearless,Alternative - bike comfort StrongAndFearless,@(df.bike_comfort == 'StrongAndFearless'),,,,,coef_bike_comfort_StrongAndFearless,,,,coef_bike_comfort_StrongAndFearless,,,,,coef_bike_comfort_StrongAndFearless,coef_bike_comfort_StrongAndFearless
