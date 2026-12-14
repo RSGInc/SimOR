@@ -194,7 +194,7 @@ ebikeVarCost: 0.39 # dollars
 ebikeFixedCost: 1.00 # dollars
 ebikeRentTime: 1
 ebikeownership: 0.008
-ebikeMaxDist: 10.50
+ebikeMaxDist: 15
 escooterMaxDist: 2.00
 microAccessThreshold: 100
 
