@@ -39,7 +39,7 @@ util_WALK_TRANSIT_stop_type_constant,WALK_TRANSIT - Stop type constant,@(odt_ski
 util_WALK_TRANSIT_vehicle_type_constant,WALK_TRANSIT - Vehicle type constant,@(odt_skims['WTW_VTC'] + dot_skims['WTW_VTC'])* df.time_factor,,,,,,coef_ivt,,,,,,,,,
 util_WALK_TRANSIT_FARE,WALK_TRANSIT - Fare,"@df.transitSubsidyPassDiscount*df.get('TRANSIT_FF', 1)*(odt_skims['fare'] + dot_skims['fare'])*df.num_participants*df.cost_sensitivity_factor_sov",,,,,,coef_cost,,,,,,,,,
 #,PNR_TRANSIT,,,,,,,,,,,,,,,,
-util_PNR_TRANSIT_Unavailable,PNR_TRANSIT - Unavailable,"@(df.is_valid_pnr == False)|(df.get('num_escortees', 0)>0)",,,,,,,-999,,,,,,,,
+util_PNR_TRANSIT_Unavailable,PNR_TRANSIT - Unavailable,"@(df.pnr_transit_available == False)|(df.get('num_escortees', 0)>0)",,,,,,,-999,,,,,,,,
 util_PNR_TRANSIT_In_vehicle_time,PNR_TRANSIT - In-vehicle time,@df.transit_time_pnr * df.time_factor,,,,,,,coef_ivt,,,,,,,,
 util_PNR_TRANSIT_iwait_time,PNR_TRANSIT - First iwait time,@df.iwait_pnr * df.time_factor,,,,,,,coef_wait,,,,,,,,
 util_PNR_TRANSIT_transfer_wait_time,PNR_TRANSIT - transfer wait time,@df.xfer_wait_pnr * df.time_factor,,,,,,,coef_xwait,,,,,,,,
@@ -77,7 +77,7 @@ util_BIKE_TRANSIT_Walk_other_time,BIKE_TRANSIT - Walk other time,@(df.knr_other_
 util_BIKE_TRANSIT_stop_type_constant,BIKE_TRANSIT - Stop type constant,@(df.knr_stop_constant)* df.time_factor,,,,,,,,,coef_ivt,,,,,,
 util_BIKE_TRANSIT_vehicle_type_constant,BIKE_TRANSIT - Vehicle type constant,@(df.knr_veh_constant)* df.time_factor,,,,,,,,,coef_ivt,,,,,,
 util_BIKE_TRANSIT_Fare_and_operating_cost,BIKE_TRANSIT - Fare ,"@df.transitSubsidyPassDiscount*df.get('TRANSIT_FF', 1)*(odt_skims['fare'] + dot_skims['fare'])*df.num_participants*df.cost_sensitivity_factor_sov",,,,,,,,,coef_cost,,,,,,
-util_bike_transit_time_remaining,Bike Transit - Time Remaining,"@max(0,df.bike_transit_time_remaining) * df.time_factor",,,,,,,,,coef_bike_transit_remaining_tour_time,,,,,,
+util_bike_transit_time_remaining,Bike Transit - Time Remaining,"@df.bike_transit_time_remaining.clip(lower=0) * df.time_factor",,,,,,,,,coef_bike_transit_remaining_tour_time,,,,,,
 #,Taxi,,,,,,,,,,,,,,,,
 util_Taxi_In_vehicle_time,Taxi - In-vehicle time,@(df.s2_time_skims_inb + df.s2_time_skims_out) * df.time_factor,,,,,,,,,,coef_ivt,,,,,
 util_Taxi_Wait_time,Taxi - Wait time,@df.totalWaitTaxi * df.time_factor,,,,,,,,,,coef_wait,,,,,
@@ -142,7 +142,6 @@ util_age5664,Age 56-64 indicator,@(df.age >= 56) & (df.age <= 64),,coef_age5664_
 util_age65pl,Age 65+ indicator,@(df.age >= 65),,coef_age65pl_sr2,coef_age65pl_sr3p,coef_age65pl_walk,coef_age65pl_bike,coef_age65pl_tran,coef_age65pl_tran,coef_age65pl_tran,coef_age65pl_tran,,,,,coef_age65pl_nmot,coef_age65pl_nmot
 
 # bike comfort constants,,,,,,,,,,,,,,,,,
-util_InterestedButConcerned_disallow_bike,Base case - bike comfort InterestedButConcerned,@(df.bike_comfort == 'InterestedButConcerned'),,,,,-999,,,,-999,,,,,-999,-999
 #util_bike_comfort_InterestedButConcerned,Base case - bike comfort InterestedButConcerned,@(df.bike_comfort == 'InterestedButConcerned'),,,,,coef_bike_comfort_InterestedButConcerned,,,,coef_bike_comfort_InterestedButConcerned,,,,,coef_bike_comfort_InterestedButConcerned,coef_bike_comfort_InterestedButConcerned
 util_bike_comfort_EnthusedAndConfident,Alternative - bike comfort EnthusedAndConfident,@(df.bike_comfort == 'EnthusedAndConfident'),,,,,coef_bike_comfort_EnthusedAndConfident,,,,coef_bike_comfort_EnthusedAndConfident,,,,,coef_bike_comfort_EnthusedAndConfident,coef_bike_comfort_EnthusedAndConfident
 util_bike_comfort_NoWayNoHow,Alternative - bike comfort NoWayNoHow,@(df.bike_comfort == 'NoWayNoHow'),,,,,coef_bike_comfort_NoWayNoHow,,,,coef_bike_comfort_NoWayNoHow,,,,,coef_bike_comfort_NoWayNoHow,coef_bike_comfort_NoWayNoHow

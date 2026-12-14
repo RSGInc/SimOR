@@ -183,6 +183,7 @@ Determining Tour Destination,destination,df.destination if 'destination' in df.c
 # transit mode availabilities,,
 ,walk_transit_available,(odt_skims['WTW_TIV']>0) & (dot_skims['WTW_TIV']>0) & (odt_skims['WTW_TIV']<999) & (dot_skims['WTW_TIV']<999) & (origin_closest_walk_time > 0 ) & (dest_closest_walk_time > 0) & (origin_closest_walk_time < 999 ) & (dest_closest_walk_time < 999)
 ,knr_transit_available,(odt_skims['KTW_TIV']>0) & (dot_skims['WTK_TIV']>0) & (odt_skims['KTW_TIV']<999) & (dot_skims['WTK_TIV']<999) if KNR_available else 0
+,bike_transit_available,(odt_skims['WTK_TIV']>0) & (dot_skims['KTW_TIV']>0) & (odt_skims['WTK_TIV']<999) & (dot_skims['KTW_TIV']<999) if KNR_available else 0
 #determine walk times for each transit mode,,
 ,WLK_BUS_IVT_OUT,(odt_skims['WTW_BUS'] )
 ,WLK_BUS_IVT_INB,(dot_skims['WTW_BUS'] )
@@ -207,8 +208,6 @@ Determining Tour Destination,destination,df.destination if 'destination' in df.c
 ,wtk_odt_xfr,dot_skims['WTK_XFR'] if KNR_available else 0
 ,knr_stop_constant,(odt_skims['KTW_RST'] + dot_skims['WTK_RST']) if KNR_available else 0
 ,knr_veh_constant,(odt_skims['KTW_VTC'] + dot_skims['WTK_VTC']) if KNR_available else 0
-bike transit total time,bike_transit_total_time,"knr_drive_dist * 60/10 + knr_transit_walk_time_out + knr_transit_walk_time_inb + knr_other_walk_time + knr_total_fwt + knr_total_tiv + knr_total_xwt"
-,bike_transit_available,(odt_skims['WTW_TIV']>0) & (dot_skims['WTW_TIV']>0) & (odt_skims['WTW_TIV']<999) & (dot_skims['WTW_TIV']<999) & (bike_transit_total_time <= tourDuration*60)
 # PNR with lot choice known -- needs to preface expressions on available lot since -1 index on skims returns error,,
 park and ride zone id,_CALC_PNR,'pnr_zone_id' in df.columns
 has valid pnr lot choice,is_valid_pnr,((df.pnr_zone_id > 0) & (ldt_skims['WTW_TIV']>0) & (dlt_skims['WTW_TIV']>0) & (ldt_skims['WTW_TIV']<999) & (dlt_skims['WTW_TIV']<999)) if _CALC_PNR else False
@@ -248,3 +247,33 @@ E-bike max distance availability,ebikeMaxDistance,"(od_skims[('SOV_M_DIST', 'MD'
 transit pas subsidy,transit_pass_subsidy,"df.get('transit_pass_subsidy', False)"
 transit pass ownership,transit_pass_ownership,"df.get('transit_pass_ownership', False)"
 transit subsidy pass discount,transitSubsidyPassDiscount,"np.where(transit_pass_subsidy | transit_pass_ownership,0,1)"
+#
+# total tour travel time for different modes
+#
+bike transit total travel time,bike_transit_total_time,"knr_drive_dist * 60/10 + knr_transit_walk_time_out + knr_transit_walk_time_inb + knr_other_walk_time + knr_total_fwt + knr_total_tiv + knr_total_xwt"
+walk transit total travel time,walk_transit_total_time,"walk_transit_walk_time_out + walk_transit_walk_time_inb + (odt_skims['WTW_TIV'] + dot_skims['WTW_TIV']) + (odt_skims['WTW_FWT']) + (dot_skims['WTW_FWT']) + (odt_skims['WTW_XWT'] + dot_skims['WTW_XWT']) + (odt_skims['WTW_AUX'] + dot_skims['WTW_AUX'])"
+PNR transit total travel time,pnr_transit_total_time,"auto_time_pnr_out + pnr_transit_walk_time_out + iwait_pnr + transit_time_pnr + xfer_walk_pnr + xfer_wait_pnr + pnr_transit_walk_time_inb + auto_time_pnr_inb"
+KNR transit total travel time,knr_transit_total_time,"knr_drive_time + knr_transit_walk_time_out + knr_total_fwt + knr_total_tiv + knr_other_walk_time + knr_total_xwt + knr_transit_walk_time_inb"
+ebike total travel time,ebike_total_time,"ebike_access_out + ebike_time_out + ebike_time_inb + ebike_access_inb"
+escooter total travel time,escooter_total_time,"escooter_access_out + escooter_time_out + escooter_time_inb + escooter_access_inb"
+#
+# time remaining after travel for activity
+#
+walk time remaining,walk_time_remaining,"tourDuration * 60 - walk_time_skims_out - walk_time_skims_inb"
+bike time remaining,bike_time_remaining,"tourDuration * 60 - bike_time_out - bike_time_inb"
+walk_transit time remaining,walk_transit_time_remaining,"tourDuration * 60 - walk_transit_total_time"
+bike transit tour time remaining,bike_transit_time_remaining,"tourDuration * 60 - bike_transit_total_time"
+PNR transit tour time remaining,pnr_transit_time_remaining,"tourDuration * 60 - pnr_transit_total_time"
+KNR transit tour time remaining,knr_transit_time_remaining,"tourDuration * 60 - knr_transit_total_time"
+ebike tour time remaining,ebike_time_remaining,"tourDuration * 60 - ebike_total_time"
+escooter tour time remaining,escooter_time_remaining,"tourDuration * 60 - escooter_total_time"
+# mode availability based on tour duration
+walk available,walkAvailable,walkAvailable & (walk_time_remaining > 0)
+bike available,bikeAvailable,bikeAvailable & (bike_time_remaining > 0)
+walk_transit available,walk_transit_available,walk_transit_available & (walk_transit_time_remaining > 0)
+bike_transit available,bike_transit_available,bike_transit_available & (bike_transit_time_remaining > 0)
+knr_transit available,knr_transit_available,knr_transit_available & (knr_transit_time_remaining > 0)
+pnr_transit available,pnr_transit_available,is_valid_pnr & (pnr_transit_time_remaining > 0)
+ebike available,ebike_available,ebike_available & (ebike_time_remaining > 0)
+escooter available,escooter_available,escooter_available & (escooter_time_remaining > 0)
+
