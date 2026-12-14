@@ -236,13 +236,13 @@ E-scooter access time inbound,escooter_access_inb,"reindex(land_use.ESCOOACCTIME
 E-scooter time outbound,escooter_time_out,bike_time_out * bikeSpeed / escooterSpeed
 E-scooter time inbound,escooter_time_inb,bike_time_inb * bikeSpeed / escooterSpeed
 E-scooter available,escooter_available,(escooter_time_inb>0) & (escooter_time_out>0) & (escooter_time_inb<999) & (escooter_time_out<999)
-E-scooter max distance availability,escooterMaxDistance,"(od_skims[('SOV_M_DIST', 'MD')] > escooterMaxDist)"
+E-scooter max distance availability,escooterMaxDistance,"(od_bike_dist > escooterMaxDist)"
 E-bike access time outbound,ebike_access_out,"reindex(land_use.EBIKEACCTIME,origin).fillna(-1)"
 E-bike access time inbound,ebike_access_inb,"reindex(land_use.EBIKEACCTIME,destination).fillna(-1)"
 E-bike time outbound,ebike_time_out,bike_time_out * bikeSpeed / ebikeSpeed
 E-bike time inbound,ebike_time_inb,bike_time_inb * bikeSpeed / ebikeSpeed
 E-bike available,ebike_available,(ebike_time_inb>0) & (ebike_time_out>0) & (ebike_time_inb<999) & (ebike_time_out<999)
-E-bike max distance availability,ebikeMaxDistance,"(od_skims[('SOV_M_DIST', 'MD')] > ebikeMaxDist)"
+E-bike max distance availability,ebikeMaxDistance,"(od_bike_dist > ebikeMaxDist)"
 # transit subsidi pass discount,,
 transit pas subsidy,transit_pass_subsidy,"df.get('transit_pass_subsidy', False)"
 transit pass ownership,transit_pass_ownership,"df.get('transit_pass_ownership', False)"
