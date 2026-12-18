@@ -34,8 +34,8 @@ DEFAULT_TIME_RATIO_SEGMENTS = {
 
 DEFAULT_OCCUPANCY_FACTORS = {
     "DRIVEALONE": 1.0,
-    "SHARED2": 0.57,
-    "SHARED3": 0.37,
+    "SHARED2": 0.86,
+    "SHARED3": 0.56,
 }
 
 DEFAULT_PURPOSE_NAME_MAP = {
@@ -548,12 +548,12 @@ def build_purpose_segments(
     ret: dict[str, dict[str, Any]] = {}
 
     segment_metadata = {
-        "work": ("work", 0.2),
-        "school": ("school", 0.1),
-        "univ": ("univ", 0.1),
-        "maint": ("maint", 0.1),
-        "disc": ("disc", 0.1),
-        "joint": ("disc", 0.1),
+        "work": ("work", 0.3),
+        "school": ("school", 0.3),
+        "univ": ("univ", 0.3),
+        "maint": ("maint", 0.3),
+        "disc": ("disc", 0.3),
+        "joint": ("disc", 0.3),
     }
 
     for purpose_group, (coefficient_suffix, income_exponent) in segment_metadata.items():
