@@ -1,0 +1,116 @@
+Label,Description,Expression,work_internal,work_external
+util_dist_to_nearest_ext_station,Distance to nearest external station,dist_to_external_zone,,coef_dist_to_nearest_ext_station
+#util_dist_to_nearest_ext_station_lcog,Distance to nearest external station for LCOG,@dist_to_external_zone * (df.home_mpo == 'lcog'),,coef_dist_to_nearest_ext_station_lcog
+util_dist_to_nearest_ext_station_skats,Distance to nearest external station for SKATS,@dist_to_external_zone * (df.home_mpo == 'skats'),,coef_dist_to_nearest_ext_station_skats
+#util_dist_to_nearest_ext_station_minus_2,Distance to nearest external station - 2,"np.maximum(0, dist_to_external_zone - 2)",,coef_dist_to_nearest_ext_station_minus_2
+#util_dist_to_nearest_ext_station_minus_2_lcog,Distance to nearest external station for LCOG - 2,"np.maximum(0, dist_to_external_zone - 2) * (df.home_mpo == 'lcog')",,coef_dist_to_nearest_ext_station_minus_2_lcog
+#util_dist_to_nearest_ext_station_minus_2_skats,Distance to nearest external station for SKATS - 2,"np.maximum(0, dist_to_external_zone - 2) * (df.home_mpo == 'skats')",,coef_dist_to_nearest_ext_station_minus_2_skats
+#util_dist_to_nearest_ext_station_max_20_squared,Distance to nearest external station (max 20) Squared,"(np.minimum(20, dist_to_external_zone))**2",,coef_dist_to_nearest_ext_station_max_20_squared
+#util_dist_to_nearest_ext_station_squared,Distance to nearest external station Squared,dist_to_external_zone**2,,coef_dist_to_nearest_ext_station_squared
+#util_dist_to_nearest_ext_station_squared_lcog,Distance to nearest external station Squared for LCOG,@dist_to_external_zone**2 * (df.home_mpo == 'lcog'),,coef_dist_to_nearest_ext_station_squared_lcog
+#util_dist_to_nearest_ext_station_squared_skats,Distance to nearest external station Squared for SKATS,@dist_to_external_zone**2 * (df.home_mpo == 'skats'),,coef_dist_to_nearest_ext_station_squared_skats
+#util_dist_to_nearest_ext_station_0_3_lcog,Distance to nearest external station 0-3 mile for LCOG,@(dist_to_external_zone < 3) & (df.home_mpo == 'lcog'),,coef_dist_to_nearest_ext_station_lt_3_lcog
+#util_dist_to_nearest_ext_station_0_1_lcog,Distance to nearest external station 0-1 mile for LCOG,@(dist_to_external_zone < 1) & (df.home_mpo == 'lcog'),,coef_dist_to_nearest_ext_station_0_1_lcog
+#util_dist_to_nearest_ext_station_1_2_lcog,Distance to nearest external station 1-2 mile for LCOG,@(dist_to_external_zone >= 1) & (dist_to_external_zone < 2) & (df.home_mpo == 'lcog'),,coef_dist_to_nearest_ext_station_1_2_lcog
+#util_dist_to_nearest_ext_station_2_3_lcog,Distance to nearest external station 2-3 mile for LCOG,@(dist_to_external_zone >= 2) & (dist_to_external_zone < 3) & (df.home_mpo == 'lcog'),,coef_dist_to_nearest_ext_station_2_3_lcog
+#util_dist_to_nearest_ext_station_3_4_lcog,Distance to nearest external station 3-4 mile for LCOG,@(dist_to_external_zone >= 3) & (dist_to_external_zone < 4) & (df.home_mpo == 'lcog'),,coef_dist_to_nearest_ext_station_3_4_lcog
+#util_dist_to_nearest_ext_station_gt_4_lcog,Distance to nearest external station greater than 4 miles for LCOG,@(dist_to_external_zone >= 4) & (df.home_mpo == 'lcog'),,coef_dist_to_nearest_ext_station_gt_4_lcog
+#util_dist_to_nearest_ext_station_0_3_skats,Distance to nearest external station 0-3 mile for SKATS,@(dist_to_external_zone < 3) & (df.home_mpo == 'skats'),,coef_dist_to_nearest_ext_station_lt_3_skats
+#util_dist_to_nearest_ext_station_0_1_skats,Distance to nearest external station 0-1 mile for SKATS,@(dist_to_external_zone < 1) & (df.home_mpo == 'skats'),,coef_dist_to_nearest_ext_station_0_1_skats
+#util_dist_to_nearest_ext_station_1_2_skats,Distance to nearest external station 1-2 mile for SKATS,@(dist_to_external_zone >= 1) & (dist_to_external_zone < 2) & (df.home_mpo == 'skats'),,coef_dist_to_nearest_ext_station_1_2_skats
+#util_dist_to_nearest_ext_station_2_3_skats,Distance to nearest external station 2-3 mile for SKATS,@(dist_to_external_zone >= 2) & (dist_to_external_zone < 3) & (df.home_mpo == 'skats'),,coef_dist_to_nearest_ext_station_2_3_skats
+#util_dist_to_nearest_ext_station_3_4_skats,Distance to nearest external station 3-4 mile for SKATS,@(dist_to_external_zone >= 3) & (dist_to_external_zone < 4) & (df.home_mpo == 'skats'),,coef_dist_to_nearest_ext_station_3_4_skats
+#util_dist_to_nearest_ext_station_gt_4_skats,Distance to nearest external station greater than 4 miles for SKATS,@(dist_to_external_zone >= 4) & (df.home_mpo == 'skats'),,coef_dist_to_nearest_ext_station_gt_4_skats
+#util_dist_to_nearest_ext_station_0_2_lcog,Distance to nearest external station 0-2 mile for LCOG,@(dist_to_external_zone < 2) & (df.home_mpo == 'lcog'),,coef_dist_to_nearest_ext_station_0_2_lcog
+#util_dist_to_nearest_ext_station_2_4_lcog,Distance to nearest external station 2-4 mile for LCOG,@(dist_to_external_zone >= 2) & (dist_to_external_zone < 4) & (df.home_mpo == 'lcog'),,coef_dist_to_nearest_ext_station_2_4_lcog
+#util_dist_to_nearest_ext_station_gt_4_lcog,Distance to nearest external station greater than 4 miles for LCOG,@(dist_to_external_zone >= 4) & (df.home_mpo == 'lcog'),,coef_dist_to_nearest_ext_station_gt_4_lcog
+#util_dist_to_nearest_ext_station_0_2_skats,Distance to nearest external station 0-2 mile for SKATS,@(dist_to_external_zone < 2) & (df.home_mpo == 'skats'),,coef_dist_to_nearest_ext_station_0_2_skats
+#util_dist_to_nearest_ext_station_2_4_skats,Distance to nearest external station 2-4 mile for SKATS,@(dist_to_external_zone >= 2) & (dist_to_external_zone < 4) & (df.home_mpo == 'skats'),,coef_dist_to_nearest_ext_station_2_4_skats
+#util_dist_to_nearest_ext_station_gt_4_skats,Distance to nearest external station greater than 4 miles for SKATS,@(dist_to_external_zone >= 4) & (df.home_mpo == 'skats'),,coef_dist_to_nearest_ext_station_gt_4_skats
+#util_log_dist_to_nearest_ext_station,Distance to nearest external station,@np.log1p(dist_to_external_zone+1),,coef_log_dist_to_nearest_ext_station
+#util_log_dist_to_nearest_ext_station_lcog,Distance to nearest external station for LCOG,@np.log1p(dist_to_external_zone+1) * (df.home_mpo == 'lcog'),,coef_log_dist_to_nearest_ext_station_lcog
+#util_log_dist_to_nearest_ext_station_skats,Distance to nearest external station for SKATS,@np.log1p(dist_to_external_zone+1) * (df.home_mpo == 'skats'),,coef_log_dist_to_nearest_ext_station_skats
+util_size_of_nearest_ext_station,Size of nearest external station,"@np.log1p(reindex(land_use.EXTERNAL,df.closest_external_zone))",,coef_size_of_nearest_ext_station
+util_size_of_nearest_ext_station_lcog,Size of nearest external station for LCOG,@util_size_of_nearest_ext_station * (df.home_mpo == 'lcog'),,coef_size_of_nearest_ext_station_lcog
+util_size_of_nearest_ext_station_skats,Size of nearest external station for SKATS,@util_size_of_nearest_ext_station * (df.home_mpo == 'skats'),,coef_size_of_nearest_ext_station_skats
+#util_size_of_nearest_ext_station_lcog,Size of nearest external station for LCOG,"@np.log1p(reindex(land_use.EXTERNAL,df.closest_external_zone)) * (df.home_mpo == 'lcog')",,coef_size_of_nearest_ext_station_lcog
+#util_size_of_nearest_ext_station_skats,Size of nearest external station for SKATS,"@np.log1p(reindex(land_use.EXTERNAL,df.closest_external_zone)) * (df.home_mpo == 'skats')",,coef_size_of_nearest_ext_station_skats
+#util_dist_lt_2p5,Distance less than 2.5 miles,"@np.where(df.dist_to_external_zone<2.5,1,0)",,coef_dist_lt_2p5
+#util_part_time,Part time worker,"@np.where(df.pemploy == 2,1,0)",,coef_part_time
+util_inc_lt15,Household income less than $15k,@df.income<15000,,coef_inc_lt_30
+util_inc_15_30,Household income $15k to $30k,@(df.income>=15000) & (df.income<30000),,coef_inc_lt_30
+#util_inc_30_60,Household income $30k to $60k,@(df.income>=30000) & (df.income<60000),,coef_inc_30_60
+#util_inc_60_100,Household income $80k to $100k,@(df.income>=60000) & (df.income<100000),,coef_inc_60_100
+#util_inc_100_150,Household income $100k to $150k,@(df.income>=100000) & (df.income<150000),,coef_inc_100_150
+util_inc_150_250,Household income $150k to $250k,@(df.income>=150000) & (df.income<250000),,coef_inc_150_250
+util_inc_250plus,Household income greater than $250k,@df.income>=250000,,coef_inc_250plus
+util_asc,Alternative-specific constant for external worker,1,,asc_external_worker
+util_asc_lcog,Alternative-specific constant for external worker for LCOG,@(df.home_mpo=='lcog'),,asc_external_worker_lcog
+util_asc_skats,Alternative-specific constant for external worker for SKATS,@(df.home_mpo=='skats'),,asc_external_worker_skats
+util_global_switch,Global switch to have everything internal,@NO_EXTERNAL,,-999
+#util_2016,Constant for pre-COVID conditions,@PRE_COVID,,asc_external_2016
+#util_calib,Constant for calibration,1,,0.35
+util_zeroautohh,Zero auto household,@(df.auto_ownership == 0),,coef_zeroautohh
+util_autodeficienthh,Auto deficient household,@(df.auto_ownership < df.num_adults) & (df.auto_ownership > 0),,coef_autodeficienthh
+#util_autosufficienthh,Auto sufficient household,@(df.auto_ownership >= df.num_adults) & (df.auto_ownership > 0),,coef_autosufficienthh
+util_is_univ,University student,@(df.pstudent == 2),,coef_is_univ
+util_is_univ_lcog,University student for LCOG,@(df.pstudent == 2) & (df.home_mpo == 'lcog'),,coef_is_univ_lcog
+#util_is_univ_skats,University student for SKATS,@(df.pstudent == 2) & (df.home_mpo == 'skats'),,coef_is_univ_skats
+util_destination_choice_logsum_work,Disaggregate accessibility - work,@(df.workplace_location_accessibility),,coef_destination_choice_logsum_work
+util_age_16_to_24,Age Group - 16 yrs to 24 yrs,@(df.age >= 16) & (df.age < 25),,coef_age_16_to_24
+#util_age_25_to_34,Age Group - 25 yrs to 34 yrs,@(df.age >= 25) & (df.age < 35),,coef_age_25_to_34
+#util_age_35_to_44,Age Group - 35 yrs to 44 yrs,@(df.age >= 35) & (df.age < 45),,coef_age_35_to_44
+#util_age_45_to_54,Age Group - 45 yrs to 54 yrs,@(df.age >= 45) & (df.age < 55),,coef_age_45_to_54
+util_age_55_to_64,Age Group - 55 yrs to 64 yrs,@(df.age >= 55) & (df.age < 65),,coef_age_55_to_64
+#util_gq,Group quarter,@(df.group_quarters),,coef_gq
+#util_mgmt_biz,Management/Business,@(df.occupation==1),,coef_mgmt_biz
+#util_white_collar,White Collar,@(df.occupation==2),,coef_white_collar
+#util_blue_collar,Blue Collar,@(df.occupation==3),,coef_blue_collar
+#util_sales_support,Sales/Support,@(df.occupation==4),,coef_sales_support
+#util_nat_resources,Natural Resources,@(df.occupation==5),,coef_nat_resources
+#util_transport,Transportation,@(df.occupation==6),,coef_transport
+#util_pop_density,Population Density,@(df.popden),,coef_pop_density
+#util_emp_density,Employment Density,@(df.empden),,coef_emp_density
+#util_popemp_density,Population + Employment Density,@(df.popempdenpermi),,coef_popemp_density
+#util_density_index,Density Index,@(df.density_index),,coef_density_index
+util_female,Female,@(df.female),,coef_female
+util_has_children,Has Children,@(df.num_children >= 1),,coef_has_children
+##util_occ_1_mngt_busi_health_edu,"Occupation business, healthcare, or education",@(df.occupation==1),,coef_occ_1_mngt_busi_health_edu
+#util_occ_2_services,"Occupation good preparation, hospitality, lodging, arts, media, personal care services",@(df.occupation==2),,coef_occ_2_services
+#util_occ_3_bldg_maint,"Occupation landscaping, building maintenance, grounds cleaning, protective services",@(df.occupation==3),,coef_occ_3_bldg_maint
+#util_occ_4_sales_retail,Occupation sales and retail,@(df.occupation==4),,coef_occ_4_sales_retail
+#util_occ_5_sciences,Occupation life and physical science,@(df.occupation==5),,coef_occ_5_sciences
+#util_occ_6_nat_res,"Occupation farming, environmental science, and forestry",@(df.occupation==6),,coef_occ_6_nat_res
+#util_occ_7_cnstr,"Occupation construction, installations, and repair occupations",@(df.occupation==7),,coef_occ_7_cnstr
+#util_occ_8_prod_trans_move,"Occupation production, transportation, and material moving",@(df.occupation==8),,coef_occ_8_prod_trans_move
+#util_occ_9_military,Occupation active military,@(df.occupation==9),,coef_occ_9_military
+#util_occ_other,Occupation Other,@(df.occupation==997),,coef_occ_other
+#util_ind_1_arts_entertainment,Industry Arts and entertainment,@(df.industry==1),,coef_ind_1_arts_entertainment
+#util_ind_2_childcare,Industry Childcare,@(df.industry==2),,coef_ind_2_childcare
+#util_ind_3_construction,Industry Construction or Landscaping,@(df.industry==3),,coef_ind_3_construction
+util_ind_4_education,Industry Education,@(df.industry==4),,coef_ind_4_education
+#util_ind_5_financial,Industry Financial services,@(df.industry==5),,coef_ind_5_financial
+util_ind_6_government,Industry Government,@(df.industry==6),,coef_ind_6_government
+util_ind_6_government_lcog,Industry Government for LCOG,@(df.industry==6) & (df.home_mpo == 'lcog'),,coef_ind_6_government_lcog
+util_ind_6_government_skats,Industry Government for SKATS,@(df.industry==6) & (df.home_mpo == 'skats'),,coef_ind_6_government_skats
+#util_ind_7_health_care,Industry Health care,@(df.industry==7),,coef_ind_7_health_care
+util_ind_8_hospitality,Industry Hospitality,@(df.industry==8),,coef_ind_8_hospitality
+util_ind_9_manufacturing,Industry Manufacturing,@(df.industry==9),,coef_ind_9_manufacturing
+#util_ind_10_media,Industry Media,@(df.industry==10),,coef_ind_10_media
+util_ind_11_military,Industry Military,@(df.industry==11),,coef_ind_11_military
+util_ind_12_natural_resources,Industry Natural resources,@(df.industry==12),,coef_ind_12_natural_resources
+#util_ind_13_personal_services,Industry Personal services,@(df.industry==13),,coef_ind_13_personal_services
+util_ind_14_professional_services,Industry Professional services,@(df.industry==14),,coef_ind_14_professional_services
+util_ind_15_real_estate,Industry Real estate,@(df.industry==15),,coef_ind_15_real_estate
+util_ind_16_retail,Industry Retail,@(df.industry==16),,coef_ind_16_retail
+util_ind_17_social_assistance,Industry Social assistance,@(df.industry==17),,coef_ind_17_social_assistance
+#util_ind_18_sports_fitness,Industry Sports and fitness,@(df.industry==18),,coef_ind_18_sports_fitness
+util_ind_19_technology,Industry Technology and telecommunications,@(df.industry==19),,coef_ind_19_technology
+#util_ind_20_transportation,Industry Transportation and utilities,@(df.industry==20),,coef_ind_20_transportation
+#util_ind_other,Industry Other,@(df.industry==997),,coef_ind_other
+#util_occ_seg_mngt_busi_sci_health,"Occupation segment business, science, healthcare",@(df.work_segment=='mngt_busi_sci_health'),,coef_occ_seg_mngt_busi_sci_health
+util_occ_seg_services,"Occupation segment food preparation, hospitality, lodging, arts, media, personal care services",@(df.work_segment=='services'),,coef_occ_seg_services
+util_occ_seg_nat_res_cnstr_maint,"Occupation segment natural resources, construction, maintenance",@(df.work_segment=='nat_res_cnstr_maint'),,coef_occ_seg_nat_res_cnstr_maint
+#util_occ_seg_sales_retail,Occupation segment sales and retail,@(df.work_segment=='sales_retail'),,coef_occ_seg_sales_retail
+util_occ_seg_prod_trans_move,"Occupation segment production, transportation, and material moving",@(df.work_segment=='prod_trans_move'),,coef_occ_seg_prod_trans_move
+#util_occ_seg_missing,Occupation segment missing,@(df.work_segment=='missing'),,coef_occ_seg_missing
