@@ -1,15 +1,10 @@
-
 import pandas as pd
 
 def concat():
-   for t in ["","atwork_sub"]:
-      pd.concat([pd.read_parquet(f"C:/Users/will.alexander/wkspc/SimOR/resident/outputs/{mpo}/estimation_data_bundle/{t}tour_mode_choice/{t}tour_mode_choice_values_combined.parquet")
-                  for mpo in ['metro','skats','lcog']]
-                  ).drop(
-                     columns="phone_contact"
-         ).to_parquet(f"D:/projects/clients/Oregon_HTS/tasks/estimation/output/estimation_data_bundle/{t}tour_mode_choice/{t}tour_mode_choice_values_combined.parquet")
+   indir = "C:/Users/will.alexander/wkspc/SimOR/resident/outputs"
+   outdir = "D:/projects/clients/Oregon_HTS/tasks/estimation/output/estimation_data_bundle"
 
-def clean():
+
    walk_transit = ['util_WALK_TRANSIT_In_vehicle_time', 'util_WALK_TRANSIT_iwait_time', 'util_WALK_TRANSIT_transfer_wait_time', 
          'util_WALK_TRANSIT_transfer_WALK_TRANSIT_time', 'util_WALK_TRANSIT_walk_time', 'util_WALK_TRANSIT_stop_type_constant', 
          'util_WALK_TRANSIT_vehicle_type_constant','walk_transit_walk_time_out', 'walk_transit_walk_time_inb',]
@@ -29,7 +24,11 @@ def clean():
    escooter = [ 'util_escooter_ivt', 'util_escooter_access', 'ESCOOACCTIME', 'escooter_access_out', 'escooter_access_inb',]
 
    for t in ["","atwork_sub"]:
-      df = pd.read_parquet(f"D:/projects/clients/Oregon_HTS/tasks/estimation/output/estimation_data_bundle/{t}tour_mode_choice/{t}tour_mode_choice_values_combined.parquet")
+      df = pd.concat([pd.read_parquet(f"{indir}/{mpo}/estimation_data_bundle/{t}tour_mode_choice/{t}tour_mode_choice_values_combined.parquet")
+                        for mpo in ['metro','skats','lcog']]
+                        ).drop(
+                           columns="phone_contact"
+               )
 
       invalid_rows = (
          ((df[escooter].abs() >= 999).any(axis=1) & (df.override_choice == 'ESCOOTER')) |
@@ -44,4 +43,7 @@ def clean():
       for col in set(walk_transit) | set(pnr_transit) | set(knr_transit) | set(bike_transit) | set(ebike) | set(escooter):
          df[col] = df[col].mask(df[col].abs() >= 999, other=0)
       df.override_choice = df.override_choice.replace({'SOV':'DRIVEALONE','HOV2':'SHARED2','HOV3':'SHARED3'})
-      df.to_parquet(f"D:/projects/clients/Oregon_HTS/tasks/estimation/output/estimation_data_bundle/{t}tour_mode_choice/{t}tour_mode_choice_values_combined.parquet")
+      df.to_parquet(f"{outdir}/{t}tour_mode_choice/{t}tour_mode_choice_values_combined.parquet")
+
+if __name__ == "__main__":
+    concat()
