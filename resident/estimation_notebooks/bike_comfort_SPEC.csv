@@ -1,0 +1,43 @@
+Label,Description,Expression,StrongAndFearless,EnthusedAndConfident,InterestedButConcerned,NoWayNoHow
+# dummy spec in here for demonstration in preparation for estimation,,,,,,
+util_asc, Alternative-specific constant,1,coef_asc_strong,coef_asc_enthused,,coef_asc_noway
+#util_asc_skats,SKATS alternative-specific constant,@(df.home_mpo == "skats"),coef_asc_skats_strong,,,
+#util_asc_lcog,LCOG alternative-specific constant,@(df.home_mpo == "lcog"),,coef_asc_lcog_enthused,,coef_asc_lcog_noway
+#util_age,Age of persons in years,@df.age,coef_age_strong,coef_age_enthused,,coef_age_noway
+util_female,Female dummy,@df.female,coef_female_strong_enthused,coef_female_strong_enthused,,coef_female_noway
+#util_worker,Is worker dummy,@df.is_worker,coef_worker_strong,coef_worker_enthused,,coef_worker_noway
+#util_student, Is student dummy,@df.is_student,,coef_student_enthused,,coef_student_noway
+#util_holds_license,Person holds a license,@has_license,coef_has_license_strong,coef_has_license_enthused,,coef_has_license_noway
+#util_mobility_difficulty,Has mobility difficulty dummy,@df.has_mobility_difficulty,coef_mobility_difficulty_strong,coef_mobility_difficulty_enthused,,coef_mobility_difficulty_noway
+#util_logsum_work_0auto,Work accessibility -- 0 autos,workplace_location_accessibility_0,,coef_logsum_work_0auto_enthused,,coef_logsum_work_0auto_noway
+#util_logsum_shop_0auto,Shopping accessibility -- 0 auto,shopping_accessibility_0,coef_logsum_shop_0auto_strong,coef_logsum_shop_0auto_enthused,,coef_logsum_shop_0auto_noway
+#util_logsum_other_0auto,Other accessibility -- 0 autos,othdiscr_accessibility_0,coef_logsum_other_0auto_strong,coef_logsum_other_0auto_enthused,,coef_logsum_other_0auto_noway
+util_logsum_nonmand_0auto,Non-mandatory accessibility -- 0 autos,@((othdiscr_accessibility_0+shopping_accessibility_0)/2),,coef_logsum_nm_0auto_enthused,,coef_logsum_nm_0auto_noway
+util_age_18_to_24,Age 18 to 24 yrs,@(df.age >= 18) & (df.age < 25),coef_age_18_to_24_strong,,,coef_age_18_to_24_noway
+util_age_25_to_34,Age 25 to 34 yrs,@(df.age >= 25) & (df.age < 35),coef_age_25_to_34_strong,,,coef_age_25_to_34_noway
+util_age_35_to_44,Age 35 to 44 yrs,@(df.age >= 35) & (df.age < 45),coef_age_35_to_44_strong,,,coef_age_35_to_44_noway
+util_age_45_to_54,Age 45 to 54 yrs,@(df.age >= 45) & (df.age < 55),coef_age_45_to_54_strong,,,coef_age_45_to_54_noway
+util_age_55_to_64,Age 55 to 64 yrs,@(df.age >= 55) & (df.age < 65),coef_age_55_to_64_strong,,,coef_age_55_to_64_noway
+#util_age_65_to_84,Age 65 to 84 yrs,@(df.age >= 65) & (df.age < 84,coef_age_65_to_84_strong,,,coef_age_65_to_84_noway
+util_age_85+,Age 85+ yrs,@(df.age >= 85),,,,coef_age_85plus_noway
+# Landuse
+util_duden,Home zone dwelling unit density,@df.duden,,,,coef_duden_noway
+#util_popden, Home zone population density,@df.popden,coef_popden_strong,coef_popden_enthused,,coef_popden_noway
+#util_empden,Home zone employment density,@df.empden,,coef_empden_enthused,,coef_empden_noway
+# Income
+#util_inc_ls15, Household income less than $25k,@df.income < 15000,,coef_inc_000_015_enthused,,coef_inc_000_015_noway
+#util_inc_15to30, Household income $25k to $60k,@((df.income >= 15000) & (df.income < 30000)),,,,coef_inc_015_030_noway
+#util_inc_30t60, Household income $60k to $120k,@((df.income >= 30000) & (df.income < 60000)),,,,
+##util_inc_60to100, Household income $60k to $100k,@((df.income >= 60000) & (df.income < 100000)),,coef_inc_060_100_enthused,,coef_inc_060_100_noway
+util_inc_100to150, Household income $100k to $150k,@((df.income >= 100000) & (df.income < 150000)),,,,coef_inc_100_150_noway
+util_inc_150to250, Household income $150k to $250k,@((df.income >= 150000) & (df.income < 250000)),,,,coef_inc_150_250_noway
+util_inc_250plus, Household income +$250k,@(df.income >= 250000),,,,coef_inc_250_plus_noway
+# Income alternative groupings
+util_inc_ls30, Household income less than $30k,@(df.income < 30000),,,,coef_inc_000_030_noway
+#util_inc_100plus, Household income $100k or more,@(df.income >= 100000),,,,coef_inc_100_plus_noway
+# Auto ownership
+#util_no_auto, Household has no auto,@(df.auto_ownership == 0),coef_no_auto_strong,coef_no_auto_enthused,,
+#util_autodeficit, Household has auto deficit,@(df.auto_ownership < df.num_adults),coef_autodeficit_strong,coef_autodeficit_enthused,,
+# Protected lanes / paths per capita
+#util_lanes_per_capita_ft,Lanes per capita (ft),@df.lanes_per_capita_ft,coef_lanes_ft_strong,coef_lanes_ft_enthused,,coef_lanes_ft_noway
+util_lanes_per_10k_mi,Lanes per capita (mi),@(df.lanes_per_capita_mi*10000),,coef_lanes_mi_enthused,,coef_lanes_mi_noway
