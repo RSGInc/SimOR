@@ -6,9 +6,11 @@ Description,Target,Expression
 #,,
 ,tour_type,"df.get('tour_type', default='work')"
 # cost coef,,
-,income_exponent,"np.where(df.tour_type == 'work', 0.6, 0.5)"
-,c_cost,"(coef_income) /(df.income.clip(0,1000).pow(income_exponent))"
-,cost_sensitivity,"np.maximum(df.income,1000).pow(income_exponent)"
+,_income_exponent,"np.where(tour_type == 'work', 0.6, 0.5)"
+,income_cost_adjustment,"np.maximum(df.income,1000).pow(_income_exponent)"
+,cost_sensitivity_factor_sov,1/income_cost_adjustment
+,cost_sensitivity_factor_sr2,0.57/income_cost_adjustment
+,cost_sensitivity_factor_sr3p,0.37/income_cost_adjustment
 # ivt coef,,
 ,time_factor,"np.where(df.tour_type=='work', df.time_factor_work, df.time_factor_nonwork)"
 ,c_ivt,coef_ivt * time_factor

@@ -124,19 +124,19 @@ util_SCHOOL_BUS_Wait_Time_asserted,School Bus - Wait Time (asserted),10 * time_f
 util_SCHOOL_BUS_Walk_Time_asserted,School Bus - Walk Time (asserted),10 * time_factor,,,,,,,,,,,,,coef_acctime,,
 util_SCHOOL_BUS_Age_6_to_12,School Bus - Age 6 to 12,@(df.age > 5) * (df.age < 13),,,,,,,,,,,,,coef_age6to12_schb,,
 #,Ebike,,,,,,,,,,,,,,,,
-util_Ebike_Unavailable,Ebike - Unavailable,ebike_time > 0,,,,,,,,,,,,,,-999,
+util_Ebike_Unavailable,Ebike - Unavailable,Ebike_available == 0,,,,,,,,,,,,,,-999,
 util_ebike_long_access,unavailable if access time > threshold and not micromobility tour,@((df.ebikeAccessTime > microAccessThreshold) | df.moreThanMaxEBikeDistance) & ~df.tourEbike,,,,,,,,,,,,,,-999,
 util_ebike_long_access_microTour,Decrease ebike if access time > threshold but tour is ebike,@((df.ebikeAccessTime > microAccessThreshold) | df.moreThanMaxEBikeDistance) & df.tourEbike,,,,,,,,,,,,,,-20,
 util_ebike_ivt,Ebike utility for in-vehicle time,@(df.ebike_time * df.time_factor),,,,,,,,,,,,,,coef_ivt,
 util_ebike_access,Ebike utility for access time time,@((((~df.ebike_owner) | (~df.tourEbike)) * (ebikeRentTime + df.ebikeAccessTime)))*df.time_factor,,,,,,,,,,,,,,coef_acctime,
-util_ebike_cost_inb,Ebike utility for inbound cost,@(((~df.ebike_owner) | (~df.tourEbike)) * ((ebikeFixedCost + ebikeVarCost*df.ebike_time)*df.cost_sensitivity)),,,,,,,,,,,,,,coef_income,
+util_ebike_cost_inb,Ebike utility for inbound cost,@(((~df.ebike_owner) | (~df.tourEbike)) * ((ebikeFixedCost + ebikeVarCost*df.ebike_time)*df.cost_sensitivity_factor_sov)),,,,,,,,,,,,,,coef_income,
 #,Escooter,,,,,,,,,,,,,,,,
-util_Escooter_Unavailable,Escooter - Unavailable,(escooter_time > 0),,,,,,,,,,,,,,,-999
+util_Escooter_Unavailable,Escooter - Unavailable,Escooter_available == 0,,,,,,,,,,,,,,-999
 util_escooter_long_access,unavailable if access time or dist > threshold and not micromobility tour,@((df.escooterAccessTime > microAccessThreshold) | df.moreThanMaxEScooterDistance) & ~df.tourEscooter,,,,,,,,,,,,,,,-999
 util_escooter_long_access_microTour,Decrease escooter if access time or dist > threshold but tour is escooter,@((df.escooterAccessTime > microAccessThreshold) | df.moreThanMaxEScooterDistance) & df.tourEscooter,,,,,,,,,,,,,,,-20
 util_escooter_ivt,Escooter utility for in-vehicle time,@(df.escooter_time)*df.time_factor,,,,,,,,,,,,,,,coef_ivt
 util_escooter_access,Escooter utility for access time,@(escooterRentTime + df.escooterAccessTime) *df.time_factor,,,,,,,,,,,,,,,coef_acctime
-util_escooter_cost_inb,Escooter utility for inbound cost,@(escooterFixedCost + escooterVarCost*df.escooter_time)*df.cost_sensitivity,,,,,,,,,,,,,,,coef_income
+util_escooter_cost_inb,Escooter utility for inbound cost,@((escooterFixedCost + escooterVarCost*df.escooter_time)*df.cost_sensitivity_factor_sov),,,,,,,,,,,,,,,coef_income
 #,indiv tour ASCs,,,,,,,,,,,,,,,,
 util_calib_numberofparticipan,abm 2+ calibration,(numberOfParticipantsInJointTour<=2)&(jointTour==1),,,coef_calib_numberofparticipants_SHARED3,,,,,,,,,,,,
 util_calib_KNR_Transit_Distance_Parameter,abm 2+ calibration,"@df.c_ivt*5*np.maximum((10-df.da_dist_skims),0)*0.5",,,,,,,,coef_calib_civt5max10sovdistski_KNR_TRANSIT,coef_calib_civt5max10sovdistski_TNC_TRANSIT,,,,,,
